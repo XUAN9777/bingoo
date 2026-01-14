@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<title>1–25 賓果抽號機</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #222; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+  h1 { font-size: 4em; margin: 0.2em; }
+  #number { font-size: 8em; margin: 0.5em; }
+  button { font-size: 2em; padding: 0.5em 1em; cursor: pointer; border: none; border-radius: 10px; background: #f39c12; color: #fff; margin-top: 1em; }
+  #drawn { margin-top: 2em; font-size: 1.5em; display: flex; flex-wrap: wrap; justify-content: center; max-width: 80%; }
+  .drawn-number { width: 60px; height: 60px; margin: 5px; background: #3498db; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 1.5em; }
+</style>
+</head>
+<body>
+<h1>賓果抽號機 (1–25號)</h1>
+<div id="number">?</div>
+<button id="drawBtn">抽號碼</button>
+<div id="drawn"></div>
+
+<script>
+let numbers = [];
+for (let i = 1; i <= 25; i++) numbers.push(i);
+
+let drawnNumbers = [];
+const numberDiv = document.getElementById('number');
+const drawnDiv = document.getElementById('drawn');
+const btn = document.getElementById('drawBtn');
+
+btn.addEventListener('click', () => {
+  if (numbers.length === 0) {
+    alert("已抽完全部號碼！");
+    return;
+  }
+  const idx = Math.floor(Math.random() * numbers.length);
+  const num = numbers.splice(idx, 1)[0];
+  drawnNumbers.push(num);
+  numberDiv.textContent = num;
+
+  const span = document.createElement('div');
+  span.className = 'drawn-number';
+  span.textContent = num;
+  drawnDiv.appendChild(span);
+});
+</script>
+</body>
+</html>
